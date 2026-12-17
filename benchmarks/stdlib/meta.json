@@ -1,0 +1,27 @@
+{
+  "name": "stdlib",
+  "description": "Retrieval benchmark over pure-Python CPython stdlib packages (email, json, http, logging, argparse, csv, urllib, collections). The repo spec 'stdlib:<a,b,...>' makes ctxforge.bench copy those packages (tests excluded) from the running interpreter's stdlib into a temporary directory, so no network and no vendored copy is needed.",
+  "format": {
+    "file": "cases.jsonl (one JSON object per line)",
+    "fields": {
+      "id": "unique case id",
+      "kind": "lexical (query words overlap identifiers/docstrings) | semantic (synonyms / paraphrase, little word overlap; for future embedding search) | structural (seed files or a synthetic diff; graph neighbours expected)",
+      "repo": "path relative to cases.jsonl dir or benchmarks/ root, absolute path, or stdlib:<mod,...>",
+      "query": "optional natural-language developer question",
+      "files": "optional seed files (repo-relative)",
+      "diff": "optional unified diff string or {path: [[start,end]]}",
+      "diff_symbols": "optional list of symbol keys; bench turns them into a synthetic diff over the symbols' current line ranges (stable across Python versions)",
+      "gold": "list of 'path' or 'path::qualname' keys; symbol keys match exactly, a file key matches the file or any symbol in it (file_match=any)",
+      "budget": "optional pack budget in tokens (default 4000)"
+    }
+  },
+  "gold_policy": "Gold keys were chosen by reading the stdlib sources (definition that implements the asked behaviour, plus its direct collaborator where the question spans two). Every gold key must exist in the index: run `python -m ctxforge.bench benchmarks/stdlib/cases.jsonl --validate`.",
+  "counts": {
+    "lexical": 31,
+    "semantic": 22,
+    "structural": 11
+  },
+  "python_reference": "3.13 (CPython stdlib layout; a few private symbols may differ in other minor versions, use --validate)",
+  "run": "python -m ctxforge.bench benchmarks/stdlib/cases.jsonl [--ablation] [--json out.json] [--md out.md]",
+  "total": 64
+}

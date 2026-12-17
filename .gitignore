@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ctxforge/
+
+# Added by pre-publish check
+.coverage
+.ruff_cache/
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db
+*.orig
+*.rej
+ofis/
+.claude/

@@ -1,0 +1,142 @@
+{
+  "name": "ctxforge",
+  "displayName": "ctxforge",
+  "description": "Query-aware, token-budgeted context packing for LLMs: pack context for a task, the current diff or selection, view the repo map and explain ranking, from inside VS Code.",
+  "version": "0.2.0",
+  "publisher": "ctxforge",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "context",
+    "llm",
+    "tokens",
+    "repository map",
+    "ai"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ctxforge.pack",
+        "title": "Pack Context for Task\u2026",
+        "category": "ctxforge"
+      },
+      {
+        "command": "ctxforge.packDiff",
+        "title": "Pack Current Diff",
+        "category": "ctxforge"
+      },
+      {
+        "command": "ctxforge.packSelection",
+        "title": "Pack Selection/Current File",
+        "category": "ctxforge"
+      },
+      {
+        "command": "ctxforge.repoMap",
+        "title": "Repo Map",
+        "category": "ctxforge"
+      },
+      {
+        "command": "ctxforge.explainSelection",
+        "title": "Explain Selection",
+        "category": "ctxforge"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ctxforge.packSelection",
+          "group": "ctxforge@1"
+        },
+        {
+          "command": "ctxforge.explainSelection",
+          "when": "editorHasSelection",
+          "group": "ctxforge@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ctxforge",
+      "properties": {
+        "ctxforge.executable": {
+          "type": "string",
+          "default": "ctxforge",
+          "markdownDescription": "Command used to run ctxforge, e.g. `ctxforge` or `python -m ctxforge`. Split on spaces (use double quotes for paths with spaces); no shell is used. If the default `ctxforge` is not on PATH, `python -m ctxforge` and `py -m ctxforge` are tried automatically."
+        },
+        "ctxforge.budget": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 100,
+          "description": "Token budget for packed context."
+        },
+        "ctxforge.format": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "xml",
+            "json"
+          ],
+          "default": "markdown",
+          "description": "Output format of packed context."
+        },
+        "ctxforge.output": {
+          "type": "string",
+          "enum": [
+            "clipboard",
+            "editor",
+            "both"
+          ],
+          "default": "clipboard",
+          "description": "Where packed context goes."
+        },
+        "ctxforge.backend": {
+          "type": "string",
+          "enum": [
+            "default",
+            "regex",
+            "treesitter"
+          ],
+          "default": "default",
+          "description": "Parser backend passed to ctxforge (default = let the CLI choose)."
+        },
+        "ctxforge.semantic": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "off",
+            "builtin",
+            "external"
+          ],
+          "default": "auto",
+          "markdownDescription": "Semantic search mode. `auto` uses the offline built-in embedding plus code-synonym expansion; `off` is lexical only; `external` uses fastembed / sentence-transformers when installed."
+        },
+        "ctxforge.package": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Monorepo only: restrict results to this package (name or directory) and its direct internal dependencies. Leave empty for the whole repository."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test \"out/test/*.test.js\"",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
