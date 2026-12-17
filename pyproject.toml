@@ -12,7 +12,7 @@ license = { text = "Apache-2.0" }
 dependencies = []
 
 [project.optional-dependencies]
-full = ["tree-sitter-language-pack>=0.7", "tiktoken>=0.7"]
+full = ["tree-sitter-language-pack>=0.7", "tiktoken>=0.14.0"]
 fast = ["numpy>=1.21"]
 embed = ["fastembed>=0.3", "numpy>=1.21"]
 embed-st = ["sentence-transformers>=2.7", "numpy>=1.21"]
